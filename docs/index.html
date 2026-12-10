@@ -26,7 +26,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Clean top scroll progress bar */
     #scroll-progress {
       position: fixed;
       top: 0; left: 0;
@@ -43,7 +42,6 @@
       padding: 48px 20px 80px;
     }
 
-    /* Top Nav */
     nav {
       display: flex;
       align-items: center;
@@ -60,7 +58,7 @@
       color: var(--text);
       text-decoration: none;
     }
-    .nav-links { display: flex; gap: 20px; font-size: 14px; }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; flex-wrap: wrap; }
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
@@ -77,9 +75,8 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero */
     header {
-      margin-bottom: 56px;
+      margin-bottom: 52px;
       animation: fadeSlideUp 0.6s 0.08s ease both;
     }
     .version-tag {
@@ -100,13 +97,19 @@
       line-height: 1.15;
     }
     .sub {
-      max-width: 640px;
-      margin: 0 0 26px;
+      max-width: 660px;
+      margin: 0 0 14px;
       color: var(--muted);
       font-size: 16.5px;
     }
+    .dev-by {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0 0 26px;
+    }
+    .dev-by a { color: var(--text); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--border); }
+    .dev-by a:hover { border-color: var(--text); }
 
-    /* Buttons with smooth animation */
     .cta-row {
       display: flex;
       gap: 12px;
@@ -159,7 +162,6 @@
     }
     .btn-secondary:hover { background: #eef0f4; }
 
-    /* Scroll reveal */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -170,9 +172,8 @@
       transform: translateY(0);
     }
 
-    /* Section Headings */
     h2.sec-title {
-      margin: 56px 0 8px;
+      margin: 60px 0 8px;
       font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.015em;
@@ -183,7 +184,6 @@
       font-size: 14.5px;
     }
 
-    /* 1-Click vs 2nd-Click Grid */
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -211,15 +211,57 @@
     .card h3 { margin: 0 0 6px; font-size: 16px; }
     .card p { margin: 0; color: var(--muted); font-size: 14px; }
 
-    /* Screenshots / Previews */
+    /* Visual Guide Blocks with Generated Images */
+    .visual-guide {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 22px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .visual-guide:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.04);
+    }
+    .visual-guide.reverse {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+    @media (max-width: 720px) {
+      .visual-guide, .visual-guide.reverse { grid-template-columns: 1fr; }
+    }
+    .visual-img-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .visual-img-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .visual-text h3 { margin: 0 0 8px; font-size: 17px; }
+    .visual-text p, .visual-text li { font-size: 14px; color: var(--muted); }
+    .visual-text ol, .visual-text ul { margin: 8px 0 0; padding-left: 18px; }
+    .visual-text li { margin-bottom: 6px; }
+    .tiny-note {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #71717a;
+    }
+
+    /* Inline Form Previews */
     .shots {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
       gap: 18px;
     }
-    @media (max-width: 480px) {
-      .shots { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 480px) { .shots { grid-template-columns: 1fr; } }
     .shot {
       background: #fff;
       border: 1px solid var(--border);
@@ -237,8 +279,6 @@
       color: var(--muted);
       margin: 0 0 12px;
     }
-
-    /* Realistic Form & Popup Mockups */
     .form-box {
       border: 1px solid #dadce0;
       border-top: 5px solid #673ab7;
@@ -255,7 +295,6 @@
     }
     .radio { border-radius: 50%; }
     .checkbox { border-radius: 3px; }
-    /* Exact subtle tiny arc at bottom edge */
     .arc-mark {
       position: absolute;
       left: 50%;
@@ -270,44 +309,6 @@
       border-top: 1px dashed var(--border);
       font-size: 11.5px;
       color: var(--muted);
-    }
-
-    .popup-box {
-      border: 1px solid #dadce0;
-      border-radius: 8px;
-      padding: 13px;
-      font-size: 12px;
-      background: #fff;
-    }
-    .popup-box h4 { margin: 0 0 8px; font-size: 13.5px; }
-    .popup-status {
-      padding: 7px 9px;
-      background: #f8f9fa;
-      border: 1px solid #dadce0;
-      border-radius: 6px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .popup-field {
-      padding: 6px 8px;
-      border: 1px solid #dadce0;
-      border-radius: 6px;
-      color: #3c4043;
-      margin-bottom: 6px;
-    }
-    .popup-btn {
-      display: block; width: 100%; text-align: center; padding: 7px;
-      border-radius: 6px; background: var(--blue); color: #fff; font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .diagram-box {
-      border: 1px solid #e4e4e7;
-      border-radius: 6px;
-      padding: 8px;
-      text-align: center;
-      background: #fafafa;
-      margin-bottom: 10px;
     }
 
     /* Feature List */
@@ -327,7 +328,7 @@
     .feat h3 { margin: 0 0 5px; font-size: 15px; }
     .feat p { margin: 0; font-size: 13.5px; color: var(--muted); }
 
-    /* Setup Steps */
+    /* Setup Steps & Credits */
     .steps {
       background: var(--bg-soft);
       border: 1px solid var(--border);
@@ -345,8 +346,19 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
+    .credit-box {
+      margin-top: 40px;
+      padding: 18px 22px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .credit-box strong { color: var(--text); }
+
     footer {
-      margin-top: 64px;
+      margin-top: 48px;
       padding-top: 24px;
       border-top: 1px solid var(--border);
       font-size: 13px;
@@ -367,9 +379,10 @@
     <nav>
       <a class="brand" href="#">QuizFlow Pro</a>
       <div class="nav-links">
-        <a href="#previews">Previews</a>
-        <a href="#features">Features</a>
-        <a href="#guide">Setup Guide</a>
+        <a href="#settings-guide">Settings</a>
+        <a href="#api-guide">Free API Key</a>
+        <a href="#zoom-guide">Zoom Practice</a>
+        <a href="#guide">Install</a>
       </div>
     </nav>
 
@@ -379,11 +392,14 @@
       <p class="sub">
         A fast, minimal extension for Google Forms and online practice quizzes. Works reliably on slow internet connections, supports multiple AI providers plus offline matching, and marks answers with a tiny, discreet green arc.
       </p>
+      <p class="dev-by">
+        Developed &amp; maintained by <a href="https://github.com/shiva4040" target="_blank" rel="noopener noreferrer">Shiva (@shiva4040)</a>
+      </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="./QuizFlow-Pro-v4.0.0.zip" download="QuizFlow-Pro-v4.0.0.zip">
           Download ZIP (v4.0.0)
         </a>
-        <a class="btn btn-secondary" href="#guide">Setup Guide</a>
+        <a class="btn btn-secondary" href="#api-guide">Get Free API Key</a>
       </div>
     </header>
 
@@ -401,13 +417,71 @@
       </div>
     </section>
 
-    <!-- Previews -->
-    <h2 id="previews" class="sec-title reveal">How It Looks on Pages</h2>
-    <p class="sec-sub reveal">The marker stays tiny and unobtrusive—just a small dark-green arc at the bottom edge of the control.</p>
+    <!-- Visual Guide 1: Settings Page -->
+    <h2 id="settings-guide" class="sec-title reveal">Settings Panel Walkthrough</h2>
+    <p class="sec-sub reveal">Click the extension icon twice (or right-click → Options) to open the settings panel.</p>
+
+    <section class="visual-guide reveal">
+      <div class="visual-img-wrap">
+        <img src="./assets/settings-page.jpg" alt="QuizFlow Pro Settings Page">
+      </div>
+      <div class="visual-text">
+        <h3>Configure Providers, Keys &amp; Models</h3>
+        <ol>
+          <li><strong>AI Provider:</strong> Choose Google Gemini, Groq, OpenAI, OpenRouter, DeepSeek, local Ollama, or a Custom OpenAI-compatible URL.</li>
+          <li><strong>API Key(s):</strong> Paste your own key—or multiple comma-separated keys for automatic rotation if one hits a rate limit.</li>
+          <li><strong>Primary &amp; Fallback Models:</strong> Set your main model (e.g. <code>gemini-3.5-flash-lite</code>) and optional backup models.</li>
+          <li><strong>Save Settings:</strong> Click <strong>Save settings on this device</strong>, then click <strong>Start answering</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Visual Guide 2: Free API Key -->
+    <h2 id="api-guide" class="sec-title reveal">How to Create &amp; Add Your Free API Key</h2>
+    <p class="sec-sub reveal">Use your own free Google AI Studio key in under a minute—no credit card required for the free tier.</p>
+
+    <section class="visual-guide reverse reveal">
+      <div class="visual-text">
+        <h3>3 Steps in Google AI Studio</h3>
+        <ol>
+          <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> and sign in with your Google account.</li>
+          <li>Click <strong>+ Create API key</strong>, choose a Google Cloud project (or create a new one), and copy the generated key.</li>
+          <li>Open QuizFlow Pro Settings, paste the key into <strong>API Key(s)</strong>, and click <strong>Save settings on this device</strong>.</li>
+        </ol>
+        <p class="tiny-note">
+          Optional: If you prefer higher rate limits or a paid tier, you can also add a Pro/billing-enabled key from Google AI Studio anytime.
+        </p>
+      </div>
+      <div class="visual-img-wrap">
+        <img src="./assets/ai-studio-guide.jpg" alt="How to create a free Gemini API key in Google AI Studio">
+      </div>
+    </section>
+
+    <!-- Visual Guide 3: Zoom Practice & Normal View -->
+    <h2 id="zoom-guide" class="sec-title reveal">Zoom Practice &amp; Distraction-Free View</h2>
+    <p class="sec-sub reveal">The marker is intentionally tiny so your form stays clean and readable.</p>
+
+    <section class="visual-guide reveal">
+      <div class="visual-img-wrap">
+        <img src="./assets/zoom-practice.jpg" alt="Zoomed-in practice view vs 100% normal view">
+      </div>
+      <div class="visual-text">
+        <h3>Practice Zoomed In, Then Use Effortlessly at 100%</h3>
+        <ol>
+          <li><strong>Start by Zooming In:</strong> On your first few practice forms, press <code>Ctrl</code> + <code>+</code> (200% zoom) to clearly see where the tiny dark-green arc sits at the bottom edge of the option circle.</li>
+          <li><strong>Build Visual Familiarity:</strong> Once your eyes know the exact spot under the circle, reset to normal <code>100%</code> zoom (<code>Ctrl</code> + <code>0</code>).</li>
+          <li><strong>Clean &amp; Unobtrusive:</strong> At normal zoom, the mark stays discreet and never clutters the page, even during screen sharing or classroom practice.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Inline Form Previews -->
+    <h2 id="previews" class="sec-title reveal">Supported Question Types</h2>
+    <p class="sec-sub reveal">Works on Google Forms and standard web quizzes.</p>
 
     <section class="shots">
       <div class="shot reveal">
-        <p class="shot-caption">1. Google Form — Single-Choice MCQ</p>
+        <p class="shot-caption">Single-Choice MCQ (Radio Buttons)</p>
         <div class="form-box">
           <div class="form-q">Which SQL clause filters rows before grouping?</div>
           <div class="opt"><span class="radio"></span><span>HAVING</span></div>
@@ -420,12 +494,12 @@
             <span>WHERE</span>
           </div>
           <div class="opt"><span class="radio"></span><span>GROUP BY</span></div>
-          <div class="zoom-note">Notice the tiny dark-green arc at the bottom edge of the radio circle—no popups, dots, or animations on the form.</div>
+          <div class="zoom-note">Tiny dark-green arc at the bottom edge of the circle.</div>
         </div>
       </div>
 
       <div class="shot reveal">
-        <p class="shot-caption">2. Multi-Select Checkboxes &amp; Dropdowns</p>
+        <p class="shot-caption">Multi-Select Checkboxes, Dropdowns &amp; Diagrams</p>
         <div class="form-box">
           <div class="form-q">Select all valid ACID properties:</div>
           <div class="opt">
@@ -445,43 +519,7 @@
             </span>
             <span>Isolation</span>
           </div>
-          <div class="zoom-note">Also supports <code>&lt;select&gt;</code> dropdowns and short-text inputs.</div>
-        </div>
-      </div>
-
-      <div class="shot reveal">
-        <p class="shot-caption">3. Diagram &amp; Image Questions</p>
-        <div class="form-box">
-          <div class="form-q">Identify the inorder traversal of this tree:</div>
-          <div class="diagram-box">
-            <svg width="110" height="52" viewBox="0 0 110 52">
-              <line x1="55" y1="10" x2="30" y2="38" stroke="#71717a" stroke-width="1.5"/>
-              <line x1="55" y1="10" x2="80" y2="38" stroke="#71717a" stroke-width="1.5"/>
-              <circle cx="55" cy="10" r="8" fill="#e4e4e7"/><text x="55" y="14" text-anchor="middle" fill="#18181b" font-size="9">A</text>
-              <circle cx="30" cy="38" r="8" fill="#e4e4e7"/><text x="30" y="42" text-anchor="middle" fill="#18181b" font-size="9">B</text>
-              <circle cx="80" cy="38" r="8" fill="#e4e4e7"/><text x="80" y="42" text-anchor="middle" fill="#18181b" font-size="9">C</text>
-            </svg>
-          </div>
-          <div class="opt">
-            <span class="radio">
-              <svg class="arc-mark" viewBox="0 0 100 25" aria-hidden="true">
-                <path d="M 3 7 Q 50 24 97 7" fill="none" stroke="#287a3d" stroke-width="10" stroke-linecap="round" opacity="0.86"/>
-              </svg>
-            </span>
-            <span>B → A → C</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="shot reveal">
-        <p class="shot-caption">4. Settings &amp; Multi-Provider Panel</p>
-        <div class="popup-box">
-          <h4>QuizFlow Pro</h4>
-          <div class="popup-status">Answered 12 of 12 · Marked 12</div>
-          <div class="popup-btn">Start answering</div>
-          <div class="popup-field">Provider: Gemini / Groq / OpenAI / Ollama / Custom</div>
-          <div class="popup-field">API Key(s): Multiple keys supported for rotation</div>
-          <div class="popup-field">Fallback Models: Auto-switch on 429 or timeout</div>
+          <div class="zoom-note">Also supports <code>&lt;select&gt;</code> dropdowns, short-text inputs, and diagram images.</div>
         </div>
       </div>
     </section>
@@ -491,10 +529,6 @@
     <p class="sec-sub reveal">Everything included in v4.0.0.</p>
 
     <section class="feat-grid">
-      <div class="feat reveal">
-        <h3>Multi-Provider AI</h3>
-        <p>Connect Google Gemini, Groq, OpenAI, OpenRouter, DeepSeek, local Ollama, or any OpenAI-compatible endpoint.</p>
-      </div>
       <div class="feat reveal">
         <h3>Slow-Internet Resilient</h3>
         <p>Adaptive batching sends 4 questions on fast Wi-Fi/4G and drops to 1 question per request with longer timeouts on slow 2G/3G.</p>
@@ -506,10 +540,6 @@
       <div class="feat reveal">
         <h3>Offline Fuzzy Matching</h3>
         <p>Built-in DBMS lessons plus a custom JSON Q&amp;A field for instant 0ms matching without internet.</p>
-      </div>
-      <div class="feat reveal">
-        <h3>Double-Check Mode</h3>
-        <p>Optionally re-verify uncertain questions using your fallback model for higher accuracy.</p>
       </div>
       <div class="feat reveal">
         <h3>Keyboard Shortcuts</h3>
@@ -525,13 +555,18 @@
       <ol>
         <li><strong>Download:</strong> Click <strong>Download ZIP (v4.0.0)</strong> above to save <code>QuizFlow-Pro-v4.0.0.zip</code> directly to your computer.</li>
         <li><strong>Load in Browser:</strong> Unzip the file, open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the extracted folder.</li>
-        <li><strong>Configure:</strong> Click the extension icon twice (or right-click → <strong>Options</strong>), pick your AI provider, paste your API key(s), and click <strong>Save settings</strong>.</li>
+        <li><strong>Add Your API Key:</strong> Click the extension icon twice (or right-click → <strong>Options</strong>), paste your free Google AI Studio key, and click <strong>Save settings</strong>.</li>
         <li><strong>Use on Forms:</strong> Open any Google Form or practice quiz. <strong>1st click</strong> starts answering in the background; <strong>2nd click</strong> opens settings and progress.</li>
       </ol>
     </section>
 
+    <!-- Credits & Rationale -->
+    <section class="credit-box reveal">
+      <strong>Developer Credit &amp; Design Rationale:</strong> Created by <strong>Shiva</strong> (<a href="https://github.com/shiva4040" target="_blank" rel="noopener noreferrer">@shiva4040</a>). Built to solve two real-world problems—keeping practice form overlays minimal and distraction-free, and ensuring AI quiz helpers stay reliable even on slow or unstable mobile networks.
+    </section>
+
     <footer>
-      <span>QuizFlow Pro v4.0.0 · Never clicks or submits forms automatically.</span>
+      <span>© 2026 Shiva (@shiva4040) · QuizFlow Pro v4.0.0</span>
       <a href="https://github.com/shiva4040/quizflow-pro">Source on GitHub</a>
     </footer>
   </div>

@@ -249,34 +249,9 @@
     .arrow-pin {
       position: absolute;
       transform: translate(-50%, -50%);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       pointer-events: none;
       z-index: 5;
-      animation: arrowPulse 1.6s ease-in-out infinite;
-    }
-    .arrow-badge {
-      background: #dc2626;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
-    }
-    .arrow-ring {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2.5px solid #dc2626;
-      background: rgba(220, 38, 38, 0.14);
-      flex-shrink: 0;
-    }
-    @keyframes arrowPulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); }
-      50% { transform: translate(-50%, -50%) scale(1.08); }
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
     }
     .api-steps-grid {
       display: grid;
@@ -497,6 +472,9 @@
     <section class="visual-guide reveal">
       <div class="visual-img-wrap">
         <img src="./assets/settings-page.jpg" alt="QuizFlow Pro Settings Page">
+        <svg class="arrow-pin" style="left: 91%; top: 45.5%;" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 12H4M4 12L10 6M4 12L10 18" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
       </div>
       <div class="visual-text">
         <h3>Configure Providers, Keys &amp; Models</h3>
@@ -518,9 +496,9 @@
         <h4>Step 1: Open API Keys &amp; click "Create API key"</h4>
         <div class="visual-img-wrap">
           <img src="./assets/aistudio-step1.png" alt="Google AI Studio API Keys page">
-          <div class="arrow-pin" style="left: 89.5%; top: 8.5%;">
-            <span class="arrow-badge">↙ Click here</span>
-          </div>
+          <svg class="arrow-pin" style="left: 82%; top: 14%;" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19L19 5M19 5H9M19 5V15" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
       </div>
 
@@ -528,10 +506,9 @@
         <h4>Step 2: Confirm "+ Create API key" at top-right</h4>
         <div class="visual-img-wrap">
           <img src="./assets/aistudio-step2.png" alt="Close up of Create API key button">
-          <div class="arrow-pin" style="left: 71%; top: 24%;">
-            <span class="arrow-ring"></span>
-            <span class="arrow-badge">← Create API key</span>
-          </div>
+          <svg class="arrow-pin" style="left: 46%; top: 35%;" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 19L19 5M19 5H9M19 5V15" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
       </div>
 
@@ -539,10 +516,9 @@
         <h4>Step 3: Name your key &amp; click "+ Create project"</h4>
         <div class="visual-img-wrap">
           <img src="./assets/aistudio-step3.png" alt="Create a new key modal in Google AI Studio">
-          <div class="arrow-pin" style="left: 44%; top: 64.5%;">
-            <span class="arrow-ring"></span>
-            <span class="arrow-badge">← Click + Create project</span>
-          </div>
+          <svg class="arrow-pin" style="left: 55%; top: 64.5%;" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 12H4M4 12L10 6M4 12L10 18" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
       </div>
 
@@ -550,10 +526,9 @@
         <h4>Step 4: Click the Copy icon &amp; paste into QuizFlow Pro</h4>
         <div class="visual-img-wrap">
           <img src="./assets/aistudio-step4-copy.png" alt="Copy API key icon in Google AI Studio">
-          <div class="arrow-pin" style="left: 82.8%; top: 29.2%;">
-            <span class="arrow-ring"></span>
-            <span class="arrow-badge">↑ Click to Copy key</span>
-          </div>
+          <svg class="arrow-pin" style="left: 82.8%; top: 37%;" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20V4M12 4L6 10M12 4L18 10" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
       </div>
     </section>
@@ -570,10 +545,9 @@
         <h4>1. Real Google Form View (Subtle Green Arc)</h4>
         <div class="visual-img-wrap">
           <img src="./assets/real-form-mark.png" alt="Real Google Form with tiny dark-green arc mark">
-          <div class="arrow-pin" style="left: 13.5%; top: 53%;">
-            <span class="arrow-ring"></span>
-            <span class="arrow-badge">← Tiny green arc here</span>
-          </div>
+          <svg class="arrow-pin" style="left: 8.2%; top: 47.5%;" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12H20M20 12L14 6M20 12L14 18" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
       </div>
 
@@ -581,9 +555,9 @@
         <h4>2. Zoomed-In Close-Up (Practice View)</h4>
         <div class="visual-img-wrap" style="max-height: 280px; display: flex; align-items: center; justify-content: center; padding: 16px;">
           <img src="./assets/real-arc-zoom.png" alt="Zoomed-in close up of the dark-green arc under radio circle" style="width: 170px; height: auto;">
-          <div class="arrow-pin" style="left: 50%; top: 82%;">
-            <span class="arrow-badge">↑ Arc sits at bottom edge</span>
-          </div>
+          <svg class="arrow-pin" style="left: 50%; top: 91%;" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 20V4M12 4L6 10M12 4L18 10" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
       </div>
     </section>

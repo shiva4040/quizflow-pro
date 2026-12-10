@@ -6,6 +6,7 @@ import { questionKey, restoreCache, rememberAnswers, answersFor, resolvedAnswers
 import { adaptiveNetworkProfile, canRetry, retryTime, rotatePending } from './retry.mjs';
 
 const running = new Map();
+const recentClicks = new Map();
 const alarmName = tabId => `studyRetry:${tabId}`;
 const setAlarm = (tabId, when) => chrome.alarms.create(alarmName(tabId), { when });
 
@@ -46,6 +47,17 @@ const ready = (async () => {
     await setAlarm(tabId, nextAttemptAt);
   }
 })();
+
+async function openSettingsTab(tabId) {
+  const url = chrome.runtime.getURL(tabId ? `popup.html?tabId=${tabId}` : 'popup.html');
+  const existing = await chrome.tabs.query({ url: `${chrome.runtime.getURL('popup.html')}*` });
+  if (existing.length) {
+    await chrome.tabs.update(existing[0].id, { url, active: true });
+    await chrome.windows.update(existing[0].windowId, { focused: true }).catch(() => {});
+    return;
+  }
+  await chrome.tabs.create({ url });
+}
 
 async function cancelJob(tabId) {
   running.get(tabId)?.abort();
@@ -144,7 +156,6 @@ async function start(tab, automatic = false) {
     answerCache = restoreCache(tab.url, saved[`answerCache:${tab.id}`], saved[`study:${tab.id}`]);
     if (controller.signal.aborted) return;
 
-    await chrome.action.setPopup({ tabId: tab.id, popup: `popup.html?tabId=${tab.id}` });
     await chrome.storage.session.set({ lastStudyTab: tab.id });
     await watchdog();
     await save('Reading questions…');
@@ -176,7 +187,7 @@ async function start(tab, automatic = false) {
       const origin = getEndpointOrigin(settings.provider, settings.customEndpoint);
       const permission = await chrome.permissions.contains({ origins: [origin] });
       if ((settings.provider !== 'ollama' && !settings.geminiApiKey) || !permission) {
-        await chrome.runtime.openOptionsPage();
+        await openSettingsTab(tab.id);
         throw new Error('Save your API settings and allow host access once, then resume answering.');
       }
 
@@ -315,13 +326,22 @@ chrome.commands.onCommand.addListener(command => {
 });
 
 chrome.action.onClicked.addListener(tab => {
-  void start(tab).catch(error => badge(tab.id, '!', error.message || 'Could not start.', true));
+  void (async () => {
+    if (!tab?.id) return;
+    const now = Date.now();
+    const prev = recentClicks.get(tab.id) || 0;
+    recentClicks.set(tab.id, now);
+    if (running.has(tab.id) || (now - prev < 4000)) {
+      await openSettingsTab(tab.id);
+      return;
+    }
+    await start(tab);
+  })().catch(error => badge(tab.id, '!', error.message || 'Could not start.', true));
 });
 
 chrome.tabs.onUpdated.addListener((tabId, change) => {
   if (change.status !== 'loading') return;
   void cancelJob(tabId).then(() => chrome.storage.session.remove(`study:${tabId}`));
-  void chrome.action.setPopup({ tabId, popup: '' }).catch(() => {});
   void badge(tabId, '', 'Analyze and mark practice answers');
 });
 
@@ -337,9 +357,7 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
     const tabId = Number.isInteger(message.tabId) && message.tabId > 0 ? message.tabId : saved.lastStudyTab;
     if (!tabId) throw new Error('Click the extension on your practice form first.');
     if (message.action === 'interface-opened') {
-      if (Number(new URL(sender.url).searchParams.get('tabId')) !== tabId) throw new Error('Invalid interface tab.');
-      await chrome.action.setPopup({ tabId, popup: '' });
-      return { message: 'Automatic answering continues while this panel is closed.' };
+      return { message: 'Automatic answering continues in the background.' };
     }
     if (message.action === 'analyze') {
       if (running.has(tabId)) return { message: 'Already working in the background. You can close this panel.' };

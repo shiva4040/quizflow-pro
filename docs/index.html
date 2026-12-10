@@ -235,6 +235,7 @@
       .visual-guide, .visual-guide.reverse { grid-template-columns: 1fr; }
     }
     .visual-img-wrap {
+      position: relative;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -244,6 +245,61 @@
       display: block;
       width: 100%;
       height: auto;
+    }
+    .arrow-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      pointer-events: none;
+      z-index: 5;
+      animation: arrowPulse 1.6s ease-in-out infinite;
+    }
+    .arrow-badge {
+      background: #dc2626;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.45);
+    }
+    .arrow-ring {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid #dc2626;
+      background: rgba(220, 38, 38, 0.14);
+      flex-shrink: 0;
+    }
+    @keyframes arrowPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+    .api-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 480px) { .api-steps-grid { grid-template-columns: 1fr; } }
+    .api-step-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .api-step-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+    }
+    .api-step-card h4 {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--text);
     }
     .visual-text h3 { margin: 0 0 8px; font-size: 17px; }
     .visual-text p, .visual-text li { font-size: 14px; color: var(--muted); }
@@ -453,42 +509,82 @@
       </div>
     </section>
 
-    <!-- Visual Guide 2: Free API Key -->
+    <!-- Visual Guide 2: Free API Key (Real Google AI Studio Screenshots with Arrows) -->
     <h2 id="api-guide" class="sec-title reveal">How to Create &amp; Add Your Free API Key</h2>
-    <p class="sec-sub reveal">Use your own free Google AI Studio key in under a minute—no credit card required for the free tier.</p>
+    <p class="sec-sub reveal">Follow these 4 visual steps in <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>—no credit card required for the free tier.</p>
 
-    <section class="visual-guide reverse reveal">
-      <div class="visual-text">
-        <h3>3 Steps in Google AI Studio</h3>
-        <ol>
-          <li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> and sign in with your Google account.</li>
-          <li>Click <strong>+ Create API key</strong>, choose a Google Cloud project (or create a new one), and copy the generated key.</li>
-          <li>Open QuizFlow Pro Settings, paste the key into <strong>API Key(s)</strong>, and click <strong>Save settings on this device</strong>.</li>
-        </ol>
-        <p class="tiny-note">
-          Optional: If you prefer higher rate limits or a paid tier, you can also add a Pro/billing-enabled key from Google AI Studio anytime.
-        </p>
+    <section class="api-steps-grid reveal">
+      <div class="api-step-card">
+        <h4>Step 1: Open API Keys &amp; click "Create API key"</h4>
+        <div class="visual-img-wrap">
+          <img src="./assets/aistudio-step1.png" alt="Google AI Studio API Keys page">
+          <div class="arrow-pin" style="left: 89.5%; top: 8.5%;">
+            <span class="arrow-badge">↙ Click here</span>
+          </div>
+        </div>
       </div>
-      <div class="visual-img-wrap">
-        <img src="./assets/ai-studio-guide.jpg" alt="How to create a free Gemini API key in Google AI Studio">
+
+      <div class="api-step-card">
+        <h4>Step 2: Confirm "+ Create API key" at top-right</h4>
+        <div class="visual-img-wrap">
+          <img src="./assets/aistudio-step2.png" alt="Close up of Create API key button">
+          <div class="arrow-pin" style="left: 71%; top: 24%;">
+            <span class="arrow-ring"></span>
+            <span class="arrow-badge">← Create API key</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-step-card">
+        <h4>Step 3: Name your key &amp; click "+ Create project"</h4>
+        <div class="visual-img-wrap">
+          <img src="./assets/aistudio-step3.png" alt="Create a new key modal in Google AI Studio">
+          <div class="arrow-pin" style="left: 44%; top: 64.5%;">
+            <span class="arrow-ring"></span>
+            <span class="arrow-badge">← Click + Create project</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="api-step-card">
+        <h4>Step 4: Click the Copy icon &amp; paste into QuizFlow Pro</h4>
+        <div class="visual-img-wrap">
+          <img src="./assets/aistudio-step4-copy.png" alt="Copy API key icon in Google AI Studio">
+          <div class="arrow-pin" style="left: 82.8%; top: 29.2%;">
+            <span class="arrow-ring"></span>
+            <span class="arrow-badge">↑ Click to Copy key</span>
+          </div>
+        </div>
       </div>
     </section>
+    <p class="tiny-note reveal" style="margin-bottom: 24px;">
+      Optional: After copying, open QuizFlow Pro Settings (2nd click on the icon), paste into <strong>API Key(s)</strong>, and click <strong>Save settings</strong>. If you ever need higher rate limits, you can also enable a paid/Pro key in Google AI Studio.
+    </p>
 
-    <!-- Visual Guide 3: Zoom Practice & Normal View -->
+    <!-- Visual Guide 3: Zoom Practice & Normal View (Real Screenshots with Arrows) -->
     <h2 id="zoom-guide" class="sec-title reveal">Zoom Practice &amp; Distraction-Free View</h2>
-    <p class="sec-sub reveal">The marker is intentionally tiny so your form stays clean and readable.</p>
+    <p class="sec-sub reveal">Real screenshots showing how tiny the green arc is—practice zoomed in first, then spot it effortlessly at 100%.</p>
 
-    <section class="visual-guide reveal">
-      <div class="visual-img-wrap">
-        <img src="./assets/zoom-practice.jpg" alt="Zoomed-in practice view vs 100% normal view">
+    <section class="api-steps-grid reveal">
+      <div class="api-step-card">
+        <h4>1. Real Google Form View (Subtle Green Arc)</h4>
+        <div class="visual-img-wrap">
+          <img src="./assets/real-form-mark.png" alt="Real Google Form with tiny dark-green arc mark">
+          <div class="arrow-pin" style="left: 13.5%; top: 53%;">
+            <span class="arrow-ring"></span>
+            <span class="arrow-badge">← Tiny green arc here</span>
+          </div>
+        </div>
       </div>
-      <div class="visual-text">
-        <h3>Practice Zoomed In, Then Use Effortlessly at 100%</h3>
-        <ol>
-          <li><strong>Start by Zooming In:</strong> On your first few practice forms, press <code>Ctrl</code> + <code>+</code> (200% zoom) to clearly see where the tiny dark-green arc sits at the bottom edge of the option circle.</li>
-          <li><strong>Build Visual Familiarity:</strong> Once your eyes know the exact spot under the circle, reset to normal <code>100%</code> zoom (<code>Ctrl</code> + <code>0</code>).</li>
-          <li><strong>Clean &amp; Unobtrusive:</strong> At normal zoom, the mark stays discreet and never clutters the page, even during screen sharing or classroom practice.</li>
-        </ol>
+
+      <div class="api-step-card">
+        <h4>2. Zoomed-In Close-Up (Practice View)</h4>
+        <div class="visual-img-wrap" style="max-height: 280px; display: flex; align-items: center; justify-content: center; padding: 16px;">
+          <img src="./assets/real-arc-zoom.png" alt="Zoomed-in close up of the dark-green arc under radio circle" style="width: 170px; height: auto;">
+          <div class="arrow-pin" style="left: 50%; top: 82%;">
+            <span class="arrow-badge">↑ Arc sits at bottom edge</span>
+          </div>
+        </div>
       </div>
     </section>
 

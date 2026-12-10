@@ -26,6 +26,7 @@ export function manageStudyMarks(action, items = []) {
   }
   state?.dispose();
   delete window.__formStudyMarks;
+  // Clean up overlays from earlier installed versions, too.
   document.querySelectorAll('#form-answer-marker-overlay, #form-answer-marker-style, .form-answer-marker-dot, .form-answer-marker-arc, #form-study-highlights').forEach(node => node.remove());
   if (window.__formAnswerMarkerUpdate) {
     window.removeEventListener('scroll', window.__formAnswerMarkerUpdate, true);
@@ -41,59 +42,15 @@ export function manageStudyMarks(action, items = []) {
   host.setAttribute('aria-hidden', 'true');
   host.style.cssText = 'position:fixed!important;inset:0!important;z-index:2147483647!important;pointer-events:none!important;';
   const shadow = host.attachShadow({ mode: 'open' });
-
-  const style = document.createElement('style');
-  style.textContent = `
-    .hint-pill {
-      position: fixed;
-      pointer-events: auto;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      background: #287a3d;
-      color: #fff;
-      font: 700 10px/15px system-ui, sans-serif;
-      text-align: center;
-      cursor: pointer;
-      opacity: 0.85;
-      transform: translate(-50%, -50%);
-      user-select: none;
-    }
-    .hint-pill:hover { opacity: 1; }
-    .hint-tip {
-      position: fixed;
-      pointer-events: auto;
-      max-width: 280px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: #1f2937;
-      color: #f9fafb;
-      font: 12px/1.4 system-ui, sans-serif;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
-      z-index: 2147483647;
-      display: none;
-    }
-    .hint-tip strong { display: block; color: #86efac; margin-bottom: 3px; }
-    .hint-tip small { display: block; color: #9ca3af; margin-top: 4px; font-size: 10px; }
-  `;
-  shadow.appendChild(style);
-
-  const tooltip = document.createElement('div');
-  tooltip.className = 'hint-tip';
-  shadow.appendChild(tooltip);
-
   const next = { host, marks: [], visible: true, dispose: null };
   const seenTargets = new Set();
-  const normalizedItems = items.map(item => typeof item === 'string' ? { targetId: item } : item);
+  const targetIds = items.map(item => (typeof item === 'string' ? item : item?.targetId)).filter(Boolean);
 
-  let activeMark = null;
-  const hideTip = () => { tooltip.style.display = 'none'; activeMark = null; };
-
-  for (const item of normalizedItems) {
-    if (!item?.targetId || seenTargets.has(item.targetId)) continue;
-    const target = targets.get(item.targetId);
+  for (const id of targetIds) {
+    if (seenTargets.has(id)) continue;
+    const target = targets.get(id);
     if (!target?.control.isConnected || !target.isCurrent()) continue;
-    seenTargets.add(item.targetId);
+    seenTargets.add(id);
 
     const arc = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     arc.classList.add("form-answer-marker-arc");
@@ -109,54 +66,18 @@ export function manageStudyMarks(action, items = []) {
     path.setAttribute("opacity", "0.86");
     arc.appendChild(path);
     shadow.appendChild(arc);
-
-    let pill = null;
-    if (item.answer || item.explanation) {
-      pill = document.createElement('div');
-      pill.className = 'hint-pill';
-      pill.textContent = '?';
-      pill.title = 'Click or hover for explanation';
-      const showTip = (e) => {
-        e.stopPropagation();
-        activeMark = item;
-        tooltip.replaceChildren();
-        const ansEl = document.createElement('strong');
-        ansEl.textContent = item.answer || 'Suggested';
-        const expEl = document.createElement('div');
-        expEl.textContent = item.explanation || '';
-        const srcEl = document.createElement('small');
-        srcEl.textContent = item.source || '';
-        tooltip.append(ansEl, expEl, srcEl);
-        const rect = pill.getBoundingClientRect();
-        tooltip.style.left = `${Math.min(window.innerWidth - 292, Math.max(8, rect.left))}px`;
-        tooltip.style.top = `${Math.min(window.innerHeight - 120, rect.bottom + 6)}px`;
-        tooltip.style.display = 'block';
-      };
-      pill.addEventListener('mouseenter', showTip);
-      pill.addEventListener('click', (e) => {
-        if (activeMark === item && tooltip.style.display === 'block') hideTip();
-        else showTip(e);
-      });
-      shadow.appendChild(pill);
-    }
-
-    next.marks.push({ ...target, arc, pill });
+    next.marks.push({ ...target, arc });
   }
 
   if (!next.marks.length) return { count: 0, visible: true };
   document.documentElement.appendChild(host);
   let frame = 0;
   const getRow = control => control.labels?.[0] || control.closest('label') || control;
-
   const update = () => {
     frame = 0;
     next.marks = next.marks.filter(mark => {
-      if (!mark.control.isConnected || !mark.isCurrent()) {
-        mark.arc.remove();
-        mark.pill?.remove();
-        return false;
-      }
-      const { control, arc, pill } = mark;
+      if (!mark.control.isConnected || !mark.isCurrent()) { mark.arc.remove(); return false; }
+      const { control, arc } = mark;
       let target = control;
       if (!control.matches('input[type="radio"], input[type="checkbox"], select, input[type="text"], input[type="number"], textarea')) {
         target = control.querySelector('.docssharedWizToggleLabeledControlCircle, [class*="ToggleLabeledControlCircle"]');
@@ -175,30 +96,19 @@ export function manageStudyMarks(action, items = []) {
       const rect = target.getBoundingClientRect();
       if (!rect.width || !rect.height) {
         arc.style.display = "none";
-        if (pill) pill.style.display = "none";
         return true;
       }
       const isBoxControl = control.matches('select, input[type="text"], input[type="number"], textarea');
       const rowFallback = !isBoxControl && target === control && !control.matches('input[type="radio"], input[type="checkbox"]') && rect.width > 60;
       const diameter = rowFallback ? Math.min(18, rect.height) : isBoxControl ? 20 : Math.min(rect.width, rect.height);
-      const left = rowFallback ? rect.left + 20 : isBoxControl ? rect.left + 16 : rect.left + rect.width / 2;
-      const top = rowFallback ? rect.top + rect.height / 2 + diameter * 0.43 : isBoxControl ? rect.bottom - 2 : rect.top + rect.height * 0.93;
-
       arc.style.display = "block";
       arc.style.width = `${Math.max(8, diameter * 0.56)}px`;
       arc.style.height = `${Math.max(3, diameter * 0.14)}px`;
-      arc.style.left = `${left}px`;
-      arc.style.top = `${top}px`;
-
-      if (pill) {
-        pill.style.display = "block";
-        pill.style.left = `${left + Math.max(12, diameter * 0.55)}px`;
-        pill.style.top = `${top - 6}px`;
-      }
+      arc.style.left = `${rowFallback ? rect.left + 20 : isBoxControl ? rect.left + 16 : rect.left + rect.width / 2}px`;
+      arc.style.top = `${rowFallback ? rect.top + rect.height / 2 + diameter * 0.43 : isBoxControl ? rect.bottom - 2 : rect.top + rect.height * 0.93}px`;
       return true;
     });
   };
-
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
   const observer = new MutationObserver(schedule);
   observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true });
@@ -206,13 +116,9 @@ export function manageStudyMarks(action, items = []) {
   next.marks.forEach(mark => resize.observe(getRow(mark.control)));
   window.addEventListener('scroll', schedule, true);
   window.addEventListener('resize', schedule);
-  document.addEventListener('click', hideTip);
   next.dispose = () => {
     observer.disconnect(); resize.disconnect(); cancelAnimationFrame(frame);
-    window.removeEventListener('scroll', schedule, true);
-    window.removeEventListener('resize', schedule);
-    document.removeEventListener('click', hideTip);
-    host.remove();
+    window.removeEventListener('scroll', schedule, true); window.removeEventListener('resize', schedule); host.remove();
   };
   window.__formStudyMarks = next;
   next.update = update;

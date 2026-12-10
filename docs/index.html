@@ -3,451 +3,435 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QuizFlow Pro — Animated AI &amp; Offline Form Assistant</title>
+  <title>QuizFlow Pro — Minimal Form Answer Marker</title>
   <style>
     :root {
-      --bg: #0b101b;
-      --surface: #121a2b;
-      --surface-2: #182238;
-      --text: #f3f6fc;
-      --muted: #9aa7c2;
-      --border: rgba(255, 255, 255, 0.1);
-      --accent: #2ea043;
-      --accent-glow: rgba(46, 160, 67, 0.45);
-      --blue: #3b82f6;
-      --purple: #8b5cf6;
+      --bg: #ffffff;
+      --bg-soft: #f7f8fa;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --green: #287a3d;
+      --green-hover: #216632;
+      --blue: #1a73e8;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Scroll progress bar */
+    /* Clean top scroll progress bar */
     #scroll-progress {
       position: fixed;
       top: 0; left: 0;
-      height: 3px;
+      height: 2.5px;
       width: 0%;
-      background: linear-gradient(90deg, #2ea043, #3b82f6, #8b5cf6);
-      z-index: 9999;
-      box-shadow: 0 0 12px rgba(59, 130, 246, 0.7);
+      background: var(--green);
+      z-index: 1000;
       transition: width 0.08s linear;
     }
 
-    /* Animated floating aura background */
-    .bg-auras {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      overflow: hidden;
-    }
-    .aura {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.28;
-      animation: floatAura 14s ease-in-out infinite alternate;
-    }
-    .aura-1 { width: 460px; height: 460px; background: #2ea043; top: -120px; left: -100px; }
-    .aura-2 { width: 520px; height: 520px; background: #3b82f6; top: 30%; right: -160px; animation-delay: -5s; }
-    .aura-3 { width: 420px; height: 420px; background: #8b5cf6; bottom: -140px; left: 20%; animation-delay: -9s; }
-    @keyframes floatAura {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(45px, -35px) scale(1.12); }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 48px 20px 80px;
     }
 
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 56px 20px 84px; }
+    /* Top Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 52px;
+      animation: fadeSlideDown 0.5s ease both;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 14px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     /* Hero */
-    header { text-align: center; margin-bottom: 64px; }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(46, 160, 67, 0.14);
-      border: 1px solid rgba(46, 160, 67, 0.35);
-      color: #6ee787;
+    header {
+      margin-bottom: 56px;
+      animation: fadeSlideUp 0.6s 0.08s ease both;
+    }
+    .version-tag {
+      display: inline-block;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 18px;
-      animation: heroDrop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .pulse-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #4ade80;
-      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
-      animation: pulseRing 1.8s infinite;
-    }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-      70% { box-shadow: 0 0 0 10px rgba(74, 222, 128, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+      color: var(--green);
+      background: #edf7f0;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
     }
     h1 {
-      margin: 0 0 14px;
-      font-size: clamp(34px, 6vw, 56px);
-      letter-spacing: -0.03em;
-      background: linear-gradient(135deg, #ffffff 30%, #86efac 70%, #93c5fd 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: heroDrop 0.8s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4.5vw, 42px);
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
     }
     .sub {
-      max-width: 680px;
-      margin: 0 auto 28px;
+      max-width: 640px;
+      margin: 0 0 26px;
       color: var(--muted);
-      font-size: 17px;
-      animation: heroDrop 0.8s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes heroDrop {
-      from { opacity: 0; transform: translateY(24px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      font-size: 16.5px;
     }
 
-    /* Animated Buttons */
+    /* Buttons with smooth animation */
     .cta-row {
-      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
-      animation: heroDrop 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
     }
     .btn {
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 14px 26px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 15px;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14.5px;
       text-decoration: none;
       overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn:hover { transform: translateY(-4px) scale(1.03); }
+    .btn:hover { transform: translateY(-2px); }
     .btn:active { transform: translateY(0) scale(0.98); }
 
     .btn-primary {
-      background: linear-gradient(135deg, #287a3d, #2ea043);
+      background: var(--green);
       color: #fff;
-      box-shadow: 0 10px 30px -6px var(--accent-glow);
+      box-shadow: 0 4px 14px rgba(40, 122, 61, 0.24);
     }
     .btn-primary:hover {
-      box-shadow: 0 18px 38px -6px rgba(46, 160, 67, 0.7);
+      background: var(--green-hover);
+      box-shadow: 0 8px 20px rgba(40, 122, 61, 0.32);
     }
     .btn-primary::after {
       content: "";
       position: absolute;
       top: 0; left: -120%;
-      width: 80%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
-      transform: skewX(-22deg);
-      animation: shineSweep 3.2s infinite;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transform: skewX(-20deg);
+      animation: gentleShine 4s infinite;
     }
-    @keyframes shineSweep {
+    @keyframes gentleShine {
       0% { left: -120%; }
-      45%, 100% { left: 160%; }
-    }
-    .btn-icon {
-      display: inline-block;
-      animation: bounceDown 1.6s ease-in-out infinite;
-    }
-    @keyframes bounceDown {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(3px); }
+      35%, 100% { left: 150%; }
     }
 
     .btn-secondary {
-      background: var(--surface);
+      background: var(--bg-soft);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-secondary:hover {
-      border-color: rgba(147, 197, 253, 0.6);
-      box-shadow: 0 10px 25px -8px rgba(59, 130, 246, 0.35);
+    .btn-secondary:hover { background: #eef0f4; }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Section Headings */
-    .sec-head { text-align: center; margin: 64px 0 28px; }
-    .sec-head h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
-    .sec-head p { margin: 0; color: var(--muted); font-size: 15px; }
-
-    /* Scroll Reveal Classes */
-    .reveal {
-      opacity: 0;
-      transform: translateY(36px) scale(0.97);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    h2.sec-title {
+      margin: 56px 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
     }
-    .reveal.reveal-left { transform: translateX(-38px); }
-    .reveal.reveal-right { transform: translateX(38px); }
-    .reveal.in-view { opacity: 1; transform: translate(0, 0) scale(1); }
+    p.sec-sub {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
 
-    /* Click Behavior Banner (1-Click Run vs 2nd-Click Settings) */
-    .click-guide {
+    /* 1-Click vs 2nd-Click Grid */
+    .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-      margin: 36px 0;
+      gap: 16px;
     }
-    .click-card {
-      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+    .card {
+      background: var(--bg-soft);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.3s ease, border-color 0.3s ease;
-    }
-    .click-card:hover { transform: translateY(-5px); border-color: rgba(110, 231, 135, 0.45); }
-    .click-num {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .click-1 { background: rgba(46, 160, 67, 0.2); color: #86efac; }
-    .click-2 { background: rgba(59, 130, 246, 0.2); color: #93c5fd; }
-    .click-card h3 { margin: 0 0 8px; font-size: 18px; }
-    .click-card p { margin: 0; color: var(--muted); font-size: 14px; }
-
-    /* Live Screenshot Previews Grid */
-    .shots-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 22px;
-    }
-    .shot-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-    .shot-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(255, 255, 255, 0.25);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
-    }
-    .shot-label {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 12px; font-weight: 600; color: #93c5fd; margin-bottom: 12px;
-    }
-    .live-tag {
-      font-size: 10px; padding: 2px 8px; border-radius: 999px;
-      background: rgba(46, 160, 67, 0.2); color: #6ee787;
-      animation: blinkSoft 2s infinite;
-    }
-    @keyframes blinkSoft { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-
-    /* Light-themed Form & Popup Mocks inside Dark Cards */
-    .form-mock {
-      border: 1px solid #dadce0;
-      border-top: 6px solid #673ab7;
       border-radius: 10px;
-      padding: 14px;
-      background: #fff;
-      color: #202124;
-      font-size: 12.5px;
+      padding: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .form-q { font-weight: 650; margin-bottom: 10px; }
-    .opt { display: flex; align-items: center; gap: 9px; padding: 5px 0; }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #d4d4d8;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+    .card-kicker {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--green);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Screenshots / Previews */
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 480px) {
+      .shots { grid-template-columns: 1fr; }
+    }
+    .shot {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .shot:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.05);
+    }
+    .shot-caption {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    /* Realistic Form & Popup Mockups */
+    .form-box {
+      border: 1px solid #dadce0;
+      border-top: 5px solid #673ab7;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 13px;
+      background: #fff;
+    }
+    .form-q { font-weight: 600; margin-bottom: 10px; }
+    .opt { display: flex; align-items: center; gap: 10px; padding: 4px 0; }
     .radio, .checkbox {
       width: 15px; height: 15px; border: 2px solid #5f6368;
       position: relative; flex-shrink: 0;
     }
     .radio { border-radius: 50%; }
     .checkbox { border-radius: 3px; }
+    /* Exact subtle tiny arc at bottom edge */
     .arc-mark {
       position: absolute;
-      left: 50%; bottom: -4px;
+      left: 50%;
+      bottom: -3px;
       transform: translateX(-50%);
-      width: 15px; height: 5px;
+      width: 10px;
+      height: 3px;
     }
-    .arc-mark path {
-      stroke-dasharray: 120;
-      stroke-dashoffset: 120;
-      animation: drawArc 2.4s ease-in-out infinite alternate;
+    .zoom-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
     }
-    @keyframes drawArc {
-      0% { stroke-dashoffset: 120; }
-      40%, 100% { stroke-dashoffset: 0; }
-    }
-    .pill {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 15px; height: 15px; border-radius: 50%;
-      background: #287a3d; color: #fff; font-size: 10px; font-weight: 700;
-      animation: pulseRing 2s infinite;
-    }
-    .tip {
-      margin-top: 8px; padding: 8px 10px; border-radius: 6px;
-      background: #1f2937; color: #f9fafb; font-size: 11px;
-    }
-    .tip strong { color: #86efac; display: block; margin-bottom: 2px; }
 
-    .select-mock {
-      width: 100%; padding: 6px 10px; border: 1px solid #dadce0; border-radius: 6px;
-      background: #f8f9fa; color: #202124; font-size: 12px; position: relative;
-      margin-top: 4px;
+    .popup-box {
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 13px;
+      font-size: 12px;
+      background: #fff;
     }
+    .popup-box h4 { margin: 0 0 8px; font-size: 13.5px; }
+    .popup-status {
+      padding: 7px 9px;
+      background: #f8f9fa;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .popup-field {
+      padding: 6px 8px;
+      border: 1px solid #dadce0;
+      border-radius: 6px;
+      color: #3c4043;
+      margin-bottom: 6px;
+    }
+    .popup-btn {
+      display: block; width: 100%; text-align: center; padding: 7px;
+      border-radius: 6px; background: var(--blue); color: #fff; font-weight: 600;
+      margin-bottom: 8px;
+    }
+
     .diagram-box {
-      border: 1px dashed #cbd5e1; border-radius: 8px; padding: 10px;
-      background: #f8fafc; text-align: center; margin-bottom: 10px;
-    }
-    .popup-mock {
-      border: 1px solid #dadce0; border-radius: 10px; padding: 14px;
-      background: #fff; color: #202124; font-size: 12px;
-    }
-    .popup-mock h4 { margin: 0 0 8px; font-size: 14px; }
-    .status-bar {
-      padding: 7px 9px; border-radius: 6px; background: #e8f5ec; color: #1e4620;
-      font-weight: 600; margin-bottom: 8px; font-size: 11.5px;
-    }
-    .mock-row {
-      padding: 6px 8px; border: 1px solid #dadce0; border-radius: 6px;
-      margin-bottom: 6px; background: #f8f9fa; font-size: 11.5px;
-    }
-    .net-meter {
-      height: 7px; border-radius: 999px; background: #e2e8f0; overflow: hidden; margin: 8px 0;
-    }
-    .net-fill {
-      height: 100%; width: 70%;
-      background: linear-gradient(90deg, #287a3d, #3b82f6);
-      animation: netSlide 2.6s ease-in-out infinite alternate;
-    }
-    @keyframes netSlide {
-      0% { width: 28%; background: #f59e0b; }
-      100% { width: 92%; background: #2ea043; }
+      border: 1px solid #e4e4e7;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+      background: #fafafa;
+      margin-bottom: 10px;
     }
 
-    /* Feature Cards */
-    .features-grid {
+    /* Feature List */
+    .feat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
     }
-    .feat-card {
-      background: var(--surface);
+    .feat {
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .feat-card:hover { transform: translateY(-4px); border-color: rgba(139, 92, 246, 0.5); }
-    .feat-card h3 { margin: 0 0 6px; font-size: 15.5px; color: #fff; }
-    .feat-card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .feat:hover { border-color: #a1a1aa; transform: translateY(-2px); }
+    .feat h3 { margin: 0 0 5px; font-size: 15px; }
+    .feat p { margin: 0; font-size: 13.5px; color: var(--muted); }
 
-    /* Guidelines */
-    .guide-box {
-      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+    /* Setup Steps */
+    .steps {
+      background: var(--bg-soft);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
+      border-radius: 10px;
+      padding: 22px 24px;
     }
-    .guide-box ol { margin: 0; padding-left: 20px; }
-    .guide-box li { margin-bottom: 12px; font-size: 14.5px; }
+    .steps ol { margin: 0; padding-left: 20px; }
+    .steps li { margin-bottom: 10px; font-size: 14.5px; }
+    .steps li:last-child { margin-bottom: 0; }
     code {
-      background: rgba(255, 255, 255, 0.09);
-      padding: 2px 7px;
-      border-radius: 5px;
+      background: #eceef2;
+      padding: 2px 6px;
+      border-radius: 4px;
       font-size: 12.5px;
-      color: #86efac;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     footer {
-      text-align: center;
-      margin-top: 56px;
-      font-size: 12.5px;
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
       color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
     }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
   </style>
 </head>
 <body>
   <div id="scroll-progress"></div>
-  <div class="bg-auras">
-    <div class="aura aura-1"></div>
-    <div class="aura aura-2"></div>
-    <div class="aura aura-3"></div>
-  </div>
 
   <div class="wrap">
+    <nav>
+      <a class="brand" href="#">QuizFlow Pro</a>
+      <div class="nav-links">
+        <a href="#previews">Previews</a>
+        <a href="#features">Features</a>
+        <a href="#guide">Setup Guide</a>
+      </div>
+    </nav>
+
     <header>
-      <div class="badge"><span class="pulse-dot"></span> v4.0.0 · Direct ZIP Download · Chrome &amp; Edge</div>
+      <span class="version-tag">Version 4.0.0 · Chrome &amp; Edge (Manifest V3)</span>
       <h1>QuizFlow Pro</h1>
       <p class="sub">
-        Fast, resilient, multi-provider AI &amp; offline extension for Google Forms and web quizzes.
-        Built with adaptive batching for slow internet, 0ms offline matching, and subtle dark-green arc markers.
+        A fast, minimal extension for Google Forms and online practice quizzes. Works reliably on slow internet connections, supports multiple AI providers plus offline matching, and marks answers with a tiny, discreet green arc.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="./QuizFlow-Pro-v4.0.0.zip" download="QuizFlow-Pro-v4.0.0.zip">
-          <span class="btn-icon">⬇</span> Direct Download ZIP (v4.0.0)
+          Download ZIP (v4.0.0)
         </a>
-        <a class="btn btn-secondary" href="#guide">How It Works &amp; Setup</a>
+        <a class="btn btn-secondary" href="#guide">Setup Guide</a>
       </div>
     </header>
 
-    <!-- 1-Click vs Double-Click Guide -->
-    <section class="click-guide">
-      <div class="click-card reveal reveal-left">
-        <span class="click-num click-1">1st Click · Instant Run</span>
-        <h3>One Click Starts Answering</h3>
-        <p>Click the QuizFlow Pro extension icon once on any Google Form or quiz page—it immediately scans all visible questions, resolves offline matches in 0ms, and starts AI answering in the background.</p>
+    <!-- 1-Click vs Double-Click -->
+    <section class="grid-2 reveal">
+      <div class="card">
+        <span class="card-kicker">1st Click</span>
+        <h3>Starts Answering Immediately</h3>
+        <p>Click the extension icon once on a Google Form or quiz page. It scans all visible questions, resolves offline matches right away, and runs AI requests in the background.</p>
       </div>
-      <div class="click-card reveal reveal-right">
-        <span class="click-num click-2">2nd Click / Double-Click · Settings</span>
-        <h3>Click Again to Open Settings &amp; Progress</h3>
-        <p>Once running, clicking the extension icon again (or right-clicking → <em>Options</em>) opens the control panel where you can switch AI providers, add API keys, set fallback models, or view explanations.</p>
+      <div class="card">
+        <span class="card-kicker">2nd Click (Double-Click)</span>
+        <h3>Opens Settings &amp; Progress</h3>
+        <p>Click the icon again while on the page (or right-click → <strong>Options</strong>) to open settings—switch AI providers, add multiple API keys, set fallback models, or inspect answers.</p>
       </div>
     </section>
 
-    <!-- Live Animated Screenshots -->
-    <div class="sec-head reveal">
-      <h2>Live Extension Previews</h2>
-      <p>See how QuizFlow Pro marks Google Forms, multi-select checkboxes, diagrams, and slow-network queues.</p>
-    </div>
+    <!-- Previews -->
+    <h2 id="previews" class="sec-title reveal">How It Looks on Pages</h2>
+    <p class="sec-sub reveal">The marker stays tiny and unobtrusive—just a small dark-green arc at the bottom edge of the control.</p>
 
-    <section class="shots-grid">
-      <!-- Preview 1 -->
-      <div class="shot-card reveal">
-        <div class="shot-label"><span>1. Google Form · Single-Choice MCQ</span><span class="live-tag">LIVE MARK</span></div>
-        <div class="form-mock">
+    <section class="shots">
+      <div class="shot reveal">
+        <p class="shot-caption">1. Google Form — Single-Choice MCQ</p>
+        <div class="form-box">
           <div class="form-q">Which SQL clause filters rows before grouping?</div>
           <div class="opt"><span class="radio"></span><span>HAVING</span></div>
           <div class="opt">
             <span class="radio">
               <svg class="arc-mark" viewBox="0 0 100 25" aria-hidden="true">
-                <path d="M 3 7 Q 50 24 97 7" fill="none" stroke="#287a3d" stroke-width="14" stroke-linecap="round"/>
+                <path d="M 3 7 Q 50 24 97 7" fill="none" stroke="#287a3d" stroke-width="10" stroke-linecap="round" opacity="0.86"/>
               </svg>
             </span>
             <span>WHERE</span>
-            <span class="pill">?</span>
           </div>
           <div class="opt"><span class="radio"></span><span>GROUP BY</span></div>
-          <div class="tip">
-            <strong>WHERE · Built-in Offline KB (0ms)</strong>
-            WHERE filters individual rows before GROUP BY forms groups.
-          </div>
+          <div class="zoom-note">Notice the tiny dark-green arc at the bottom edge of the radio circle—no popups, dots, or animations on the form.</div>
         </div>
       </div>
 
-      <!-- Preview 2 -->
-      <div class="shot-card reveal">
-        <div class="shot-label"><span>2. Multi-Select Checkboxes &amp; Dropdowns</span><span class="live-tag">MULTI-TYPE</span></div>
-        <div class="form-mock">
+      <div class="shot reveal">
+        <p class="shot-caption">2. Multi-Select Checkboxes &amp; Dropdowns</p>
+        <div class="form-box">
           <div class="form-q">Select all valid ACID properties:</div>
           <div class="opt">
             <span class="checkbox">
               <svg class="arc-mark" viewBox="0 0 100 25" aria-hidden="true">
-                <path d="M 3 7 Q 50 24 97 7" fill="none" stroke="#287a3d" stroke-width="14" stroke-linecap="round"/>
+                <path d="M 3 7 Q 50 24 97 7" fill="none" stroke="#287a3d" stroke-width="10" stroke-linecap="round" opacity="0.86"/>
               </svg>
             </span>
             <span>Atomicity</span>
@@ -456,136 +440,117 @@
           <div class="opt">
             <span class="checkbox">
               <svg class="arc-mark" viewBox="0 0 100 25" aria-hidden="true">
-                <path d="M 3 7 Q 50 24 97 7" fill="none" stroke="#287a3d" stroke-width="14" stroke-linecap="round"/>
+                <path d="M 3 7 Q 50 24 97 7" fill="none" stroke="#287a3d" stroke-width="10" stroke-linecap="round" opacity="0.86"/>
               </svg>
             </span>
             <span>Isolation</span>
           </div>
-          <div class="select-mock">Dropdown: Choose Normal Form ▾ (Marks: 3NF)</div>
+          <div class="zoom-note">Also supports <code>&lt;select&gt;</code> dropdowns and short-text inputs.</div>
         </div>
       </div>
 
-      <!-- Preview 3 -->
-      <div class="shot-card reveal">
-        <div class="shot-label"><span>3. Diagram &amp; Image Vision Scanning</span><span class="live-tag">VISION AI</span></div>
-        <div class="form-mock">
-          <div class="form-q">Identify the traversal order of this tree:</div>
+      <div class="shot reveal">
+        <p class="shot-caption">3. Diagram &amp; Image Questions</p>
+        <div class="form-box">
+          <div class="form-q">Identify the inorder traversal of this tree:</div>
           <div class="diagram-box">
-            <svg width="120" height="58" viewBox="0 0 120 58">
-              <line x1="60" y1="12" x2="32" y2="42" stroke="#64748b" stroke-width="2"/>
-              <line x1="60" y1="12" x2="88" y2="42" stroke="#64748b" stroke-width="2"/>
-              <circle cx="60" cy="12" r="9" fill="#3b82f6"/><text x="60" y="16" text-anchor="middle" fill="#fff" font-size="10">A</text>
-              <circle cx="32" cy="42" r="9" fill="#287a3d"/><text x="32" y="46" text-anchor="middle" fill="#fff" font-size="10">B</text>
-              <circle cx="88" cy="42" r="9" fill="#287a3d"/><text x="88" y="46" text-anchor="middle" fill="#fff" font-size="10">C</text>
+            <svg width="110" height="52" viewBox="0 0 110 52">
+              <line x1="55" y1="10" x2="30" y2="38" stroke="#71717a" stroke-width="1.5"/>
+              <line x1="55" y1="10" x2="80" y2="38" stroke="#71717a" stroke-width="1.5"/>
+              <circle cx="55" cy="10" r="8" fill="#e4e4e7"/><text x="55" y="14" text-anchor="middle" fill="#18181b" font-size="9">A</text>
+              <circle cx="30" cy="38" r="8" fill="#e4e4e7"/><text x="30" y="42" text-anchor="middle" fill="#18181b" font-size="9">B</text>
+              <circle cx="80" cy="38" r="8" fill="#e4e4e7"/><text x="80" y="42" text-anchor="middle" fill="#18181b" font-size="9">C</text>
             </svg>
           </div>
           <div class="opt">
             <span class="radio">
-              <svg class="arc-mark" viewBox="0 0 100 25"><path d="M 3 7 Q 50 24 97 7" fill="none" stroke="#287a3d" stroke-width="14" stroke-linecap="round"/></svg>
+              <svg class="arc-mark" viewBox="0 0 100 25" aria-hidden="true">
+                <path d="M 3 7 Q 50 24 97 7" fill="none" stroke="#287a3d" stroke-width="10" stroke-linecap="round" opacity="0.86"/>
+              </svg>
             </span>
-            <span>B → A → C (Inorder)</span>
+            <span>B → A → C</span>
           </div>
         </div>
       </div>
 
-      <!-- Preview 4 -->
-      <div class="shot-card reveal">
-        <div class="shot-label"><span>4. Multi-Provider &amp; Fallback Panel</span><span class="live-tag">FAST API</span></div>
-        <div class="popup-mock">
-          <h4>QuizFlow Pro Settings</h4>
-          <div class="status-bar">Answered 15 of 15 · Marked 15</div>
-          <div class="mock-row"><strong>Provider:</strong> Gemini / Groq / OpenAI / Ollama</div>
-          <div class="mock-row"><strong>Key Rotation:</strong> 3 keys loaded (auto-switch on 429)</div>
-          <div class="mock-row"><strong>Fallback:</strong> gemini-2.5-flash → llama-3.3-70b</div>
-          <div class="mock-row"><strong>Double-Check:</strong> Enabled for uncertain items</div>
-        </div>
-      </div>
-
-      <!-- Preview 5 -->
-      <div class="shot-card reveal">
-        <div class="shot-label"><span>5. Slow-Net Adaptive &amp; Offline Engine</span><span class="live-tag">RESILIENT</span></div>
-        <div class="popup-mock">
-          <h4>Adaptive Network &amp; Offline KB</h4>
-          <div class="net-meter"><div class="net-fill"></div></div>
-          <div class="mock-row"><strong>4G / Wi-Fi:</strong> Batches 4 questions at once (35s timeout)</div>
-          <div class="mock-row"><strong>Slow 2G / 3G:</strong> Drops to 1 question/req (65s timeout)</div>
-          <div class="mock-row"><strong>Offline KB:</strong> Custom JSON + Fuzzy Match (0ms)</div>
+      <div class="shot reveal">
+        <p class="shot-caption">4. Settings &amp; Multi-Provider Panel</p>
+        <div class="popup-box">
+          <h4>QuizFlow Pro</h4>
+          <div class="popup-status">Answered 12 of 12 · Marked 12</div>
+          <div class="popup-btn">Start answering</div>
+          <div class="popup-field">Provider: Gemini / Groq / OpenAI / Ollama / Custom</div>
+          <div class="popup-field">API Key(s): Multiple keys supported for rotation</div>
+          <div class="popup-field">Fallback Models: Auto-switch on 429 or timeout</div>
         </div>
       </div>
     </section>
 
-    <!-- Complete Feature Breakdown -->
-    <div class="sec-head reveal">
-      <h2>Everything Built Into QuizFlow Pro</h2>
-      <p>Designed for speed, reliability on weak connections, and zero friction.</p>
-    </div>
+    <!-- Features -->
+    <h2 id="features" class="sec-title reveal">Key Features</h2>
+    <p class="sec-sub reveal">Everything included in v4.0.0.</p>
 
-    <section class="features-grid">
-      <div class="feat-card reveal">
-        <h3>Any AI Provider</h3>
-        <p>Supports Google Gemini, Groq, OpenAI, OpenRouter, DeepSeek, local Ollama, and custom OpenAI-compatible APIs.</p>
+    <section class="feat-grid">
+      <div class="feat reveal">
+        <h3>Multi-Provider AI</h3>
+        <p>Connect Google Gemini, Groq, OpenAI, OpenRouter, DeepSeek, local Ollama, or any OpenAI-compatible endpoint.</p>
       </div>
-      <div class="feat-card reveal">
+      <div class="feat reveal">
+        <h3>Slow-Internet Resilient</h3>
+        <p>Adaptive batching sends 4 questions on fast Wi-Fi/4G and drops to 1 question per request with longer timeouts on slow 2G/3G.</p>
+      </div>
+      <div class="feat reveal">
         <h3>Key Rotation &amp; Fallback</h3>
-        <p>Add multiple API keys and backup models. If a key hits rate limits (429), QuizFlow Pro switches automatically.</p>
+        <p>Add comma-separated API keys and backup models—if one hits a rate limit, it switches automatically.</p>
       </div>
-      <div class="feat-card reveal">
-        <h3>Slow-Internet Optimized</h3>
-        <p>Detects connection speed and latency to dynamically adjust batch size (1–4) and retry with exponential backoff.</p>
+      <div class="feat reveal">
+        <h3>Offline Fuzzy Matching</h3>
+        <p>Built-in DBMS lessons plus a custom JSON Q&amp;A field for instant 0ms matching without internet.</p>
       </div>
-      <div class="feat-card reveal">
-        <h3>All Question Formats</h3>
-        <p>Scans radio buttons, multi-select checkboxes, dropdowns, short-text inputs, and diagram images.</p>
+      <div class="feat reveal">
+        <h3>Double-Check Mode</h3>
+        <p>Optionally re-verify uncertain questions using your fallback model for higher accuracy.</p>
       </div>
-      <div class="feat-card reveal">
-        <h3>0ms Offline Knowledge Base</h3>
-        <p>Paste your own JSON Q&amp;A bank for instant fuzzy matching without needing internet or API credits.</p>
-      </div>
-      <div class="feat-card reveal">
+      <div class="feat reveal">
         <h3>Keyboard Shortcuts</h3>
-        <p><code>Alt+Shift+S</code> Start/Resume · <code>Alt+Shift+H</code> Hide/Show marks · <code>Alt+Shift+N</code> Jump to next unanswered.</p>
+        <p><code>Alt+Shift+S</code> Start/Resume · <code>Alt+Shift+H</code> Hide/Show marks · <code>Alt+Shift+N</code> Next unanswered.</p>
       </div>
     </section>
 
-    <!-- Simple Guidelines -->
-    <div id="guide" class="sec-head reveal">
-      <h2>Simple Setup &amp; Usage Guidelines</h2>
-      <p>Get started in under 60 seconds.</p>
-    </div>
+    <!-- Setup Guide -->
+    <h2 id="guide" class="sec-title reveal">Simple Setup &amp; Usage</h2>
+    <p class="sec-sub reveal">Install in under a minute.</p>
 
-    <section class="guide-box reveal">
+    <section class="steps reveal">
       <ol>
-        <li><strong>Direct Download:</strong> Click the green <strong>Direct Download ZIP</strong> button at the top—<code>QuizFlow-Pro-v4.0.0.zip</code> downloads immediately.</li>
-        <li><strong>Extract &amp; Load in Chrome:</strong> Unzip the folder, open <code>chrome://extensions</code>, enable <strong>Developer mode</strong> (top-right), click <strong>Load unpacked</strong>, and select the extracted folder.</li>
-        <li><strong>First-Time Setup:</strong> Click the extension icon twice (or right-click → <strong>Options</strong>) to choose your AI provider, paste your API key(s), and click <strong>Save settings</strong>.</li>
-        <li><strong>Using on a Form:</strong> Open any Google Form or quiz, <strong>click the extension icon once</strong> to start answering in the background, and <strong>click again</strong> anytime to view progress or adjust settings.</li>
-        <li><strong>Privacy Safe:</strong> The extension only marks the suggested answer with a small dark-green arc and never clicks or submits your form.</li>
+        <li><strong>Download:</strong> Click <strong>Download ZIP (v4.0.0)</strong> above to save <code>QuizFlow-Pro-v4.0.0.zip</code> directly to your computer.</li>
+        <li><strong>Load in Browser:</strong> Unzip the file, open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select the extracted folder.</li>
+        <li><strong>Configure:</strong> Click the extension icon twice (or right-click → <strong>Options</strong>), pick your AI provider, paste your API key(s), and click <strong>Save settings</strong>.</li>
+        <li><strong>Use on Forms:</strong> Open any Google Form or practice quiz. <strong>1st click</strong> starts answering in the background; <strong>2nd click</strong> opens settings and progress.</li>
       </ol>
     </section>
 
     <footer>
-      QuizFlow Pro v4.0.0 · Built for Google Forms &amp; Web Practice Quizzes · Direct Download Ready
+      <span>QuizFlow Pro v4.0.0 · Never clicks or submits forms automatically.</span>
+      <a href="https://github.com/shiva4040/quizflow-pro">Source on GitHub</a>
     </footer>
   </div>
 
   <script>
-    // Scroll progress bar
     const progressEl = document.getElementById('scroll-progress');
     window.addEventListener('scroll', () => {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-      progressEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = h > 0 ? `${Math.min(100, (window.scrollY / h) * 100)}%` : '0%';
     }, { passive: true });
 
-    // Scroll reveal observer
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry, idx) => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          setTimeout(() => entry.target.classList.add('in-view'), idx * 55);
+          entry.target.classList.add('in-view');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>

@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+body { width: 370px; margin: 0; color: #202124; background: #fff; font: 13px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+main { padding: 16px; }
+h1 { margin: 0 0 5px; font-size: 17px; line-height: 1.3; }
+.intro { margin: 0 0 12px; color: #5f6368; }
+label:not(.consent) { display: block; margin: 10px 0 4px; font-weight: 600; }
+.optional { color: #6b7280; font-size: 10px; font-weight: 400; }
+input[type="password"], input[type="text"], select, textarea { width: 100%; min-height: 34px; padding: 7px 9px; border: 1px solid #dadce0; border-radius: 6px; color: inherit; background: #fff; font: inherit; }
+textarea { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+:focus-visible { outline: 2px solid #8ab4f8; outline-offset: 1px; }
+button { width: 100%; min-height: 36px; margin-top: 10px; padding: 8px; border: 0; border-radius: 6px; color: #fff; background: #1a73e8; font: 600 13px system-ui, sans-serif; cursor: pointer; }
+button:hover { background: #1765cc; }
+button:disabled { opacity: .55; cursor: default; }
+button.secondary { border: 1px solid #dadce0; color: #202124; background: #f8f9fa; }
+.consent { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; color: #3c4043; }
+.consent input { margin: 2px 0 0; flex: 0 0 auto; }
+#status { min-height: 18px; margin: 12px 0 0; font-weight: 600; }
+#status.error { color: #b3261e; }
+.privacy { margin: 8px 0 0; color: #6b7280; font-size: 11px; }
+a { color: #1a73e8; }
+details { margin-top: 12px; padding-top: 10px; border-top: 1px solid #e6e8eb; }
+summary { cursor: pointer; font-weight: 600; }
+.question { margin-top: 12px; padding: 12px; background: #f8faf9; border: 1px solid #d9e3dd; border-radius: 8px; overflow-wrap: anywhere; }
+.question h2 { margin: 5px 0 8px; font-size: 13px; }
+.question ol { margin: 6px 0 10px; padding-left: 22px; }
+.source, .pending { color: #617169; font-size: 11px; }
+.answer { font-weight: 650; }
+.explanation { white-space: pre-wrap; }
+.question p { margin: 7px 0 0; }
+.run-status { margin: 10px 0 0; padding: 10px; border: 1px solid #dadce0; border-radius: 6px; background: #f8f9fa; }
+.run-status #status { margin: 0; }
+.error-details { margin: 10px 0; padding: 10px; background: #fff4f2; border: 1px solid #e9b6ae; border-radius: 6px; overflow-wrap: anywhere; }
+.error-details h2 { margin: 0 0 8px; font-size: 14px; }
+.error-details p { margin: 6px 0; }
+#provider-message { white-space: pre-wrap; font-size: 12px; }
+.quota-item { margin: 8px 0; padding-top: 5px; border-top: 1px solid #e9c7c0; font-size: 11px; }
+code { background: #f1f3f4; padding: 1px 4px; border-radius: 4px; font-size: 11px; }

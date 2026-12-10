@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuizFlow Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <h1>QuizFlow Pro</h1>
+  <p class="intro">Multi-provider AI &amp; offline marking for single-choice, multi-select, dropdown, text, and diagram questions.</p>
+  <div class="run-status">
+    <p id="status" role="status" aria-live="polite">Loading…</p>
+    <p id="run-meta" class="privacy"></p>
+  </div>
+  <button id="analyze" disabled>Start answering</button>
+  <button id="pause-auto" class="secondary" disabled>Pause automatic answering</button>
+  <p class="privacy">Adaptive batching automatically speeds up on fast connections and stays resilient on slow networks.</p>
+
+  <label for="provider">AI Provider</label>
+  <select id="provider">
+    <option value="gemini">Google Gemini</option>
+    <option value="groq">Groq (Ultra-Fast)</option>
+    <option value="openai">OpenAI</option>
+    <option value="openrouter">OpenRouter</option>
+    <option value="deepseek">DeepSeek</option>
+    <option value="ollama">Ollama (Local)</option>
+    <option value="custom">Custom OpenAI-Compatible</option>
+  </select>
+
+  <div id="custom-endpoint-wrap" hidden>
+    <label for="custom-endpoint">Custom Endpoint URL</label>
+    <input id="custom-endpoint" type="text" autocomplete="off" spellcheck="false" placeholder="https://your-api.example.com/v1/chat/completions">
+  </div>
+
+  <label for="api-key">API Key(s) <span class="optional">(comma/newline for rotation)</span></label>
+  <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Enter API key(s)">
+
+  <label for="model">Primary Model</label>
+  <input id="model" type="text" value="gemini-3.5-flash-lite" autocomplete="off" spellcheck="false">
+
+  <label for="fallback-models">Fallback Models <span class="optional">(optional, comma-separated)</span></label>
+  <input id="fallback-models" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. gemini-2.5-flash, gemini-2.5-flash-lite">
+
+  <label for="subject-hint">Subject / Context Hint <span class="optional">(optional)</span></label>
+  <input id="subject-hint" type="text" autocomplete="off" placeholder="e.g. DBMS, Computer Networks, DSA">
+
+  <label class="consent">
+    <input id="double-check" type="checkbox">
+    <span>Double-check uncertain answers with fallback model</span>
+  </label>
+
+  <button id="save" class="secondary" disabled>Save settings on this device</button>
+
+  <section id="error-details" class="error-details" aria-label="Request error details" hidden>
+    <h2>What happened</h2>
+    <p id="error-code"></p>
+    <p id="error-explanation"></p>
+    <div id="provider-block"><strong id="provider-label">Provider response</strong><p id="provider-message"></p></div>
+    <div id="quota-details"></div>
+    <p id="retry-info"></p>
+  </section>
+
+  <button id="toggle-marks" class="secondary" disabled>Hide / Show marks</button>
+  <button id="clear" class="secondary" disabled>Clear marks and results</button>
+
+  <details id="offline-kb-panel">
+    <summary>Offline Knowledge Base <span class="optional">(0ms, works offline)</span></summary>
+    <p class="privacy">Paste JSON array of <code>{"question":"...","answer":"...","explanation":"..."}</code> for instant offline fuzzy matching.</p>
+    <textarea id="custom-kb" rows="4" spellcheck="false" placeholder='[{"question":"What is SQL?","answer":"Structured Query Language"}]'></textarea>
+  </details>
+
+  <details id="explanations">
+    <summary>Answers &amp; explanations</summary>
+    <section id="results" aria-label="Practice answers and explanations"></section>
+  </details>
+
+  <details>
+    <summary>Shortcuts &amp; privacy</summary>
+    <p class="privacy"><strong>Shortcuts:</strong> <code>Alt+Shift+S</code> Start/Resume · <code>Alt+Shift+H</code> Hide/Show marks · <code>Alt+Shift+N</code> Jump to next unanswered.</p>
+    <p class="privacy">Your API keys stay in local browser storage and are sent only to your chosen provider. The extension never selects or submits answers.</p>
+    <button id="forget" class="secondary" disabled>Remove saved key(s)</button>
+  </details>
+</main>
+<script src="popup.js" type="module"></script>
+</body>
+</html>

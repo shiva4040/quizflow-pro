@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "QuizFlow Pro",
+  "version": "4.0.0",
+  "description": "Fast, resilient multi-provider AI & offline practice form marker for single-choice, multi-select, dropdown, text, and diagram questions.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "alarms"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_title": "Analyze and mark practice answers (Alt+Shift+S)"
+  },
+  "commands": {
+    "start-answering": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Start or resume automatic answering on the active tab"
+    },
+    "toggle-marks": {
+      "suggested_key": {
+        "default": "Alt+Shift+H"
+      },
+      "description": "Show or hide answer marks on the active tab"
+    },
+    "jump-next-unanswered": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Scroll to the next unanswered question on the page"
+    }
+  },
+  "minimum_chrome_version": "110",
+  "background": {
+    "service_worker": "background.mjs",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "popup.html",
+    "open_in_tab": true
+  }
+}
